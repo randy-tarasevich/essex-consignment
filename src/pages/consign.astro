@@ -2,7 +2,7 @@
 // Consign With Us, redesign branch (Nov 30, 2026): layout modeled on Sotheby's "Sell" page,
 // which Miles pointed to (he likes the mobile version; Randy wanted the desktop layout too).
 // Sections, top to bottom:
-//   1. Dark title band
+//   1. (Dark title band removed Nov 30 at Randy's request; the page now opens on the headline)
 //   2. "How it works": 3 steps + a "Get the checklist" panel (our wording of Sotheby's photo/detail checklist)
 //   3. Two cards: "What we accept" (Al's eBay Items Wanted list) and "How we sell"
 //   4. Stats band (same numbers as the homepage trust banner)
@@ -65,17 +65,10 @@ const icons = {
 };
 ---
 <BaseLayout title="Consign With Us" description="Consign with Essex Consignment: describe your item, upload a few photos, and we'll get back to you. Coins, sports cards, silver, jewelry, watches, art, furniture, memorabilia and more.">
-  <!-- 1. Title band -->
-  <section class="bg-navy-900">
-    <div class="mx-auto max-w-6xl px-4 py-9 sm:py-12">
-      <h1 class="text-[2rem] leading-tight text-white! sm:text-[2.75rem]">Consign with Essex Consignment</h1>
-    </div>
-  </section>
-
   <!-- 2. How it works -->
   <section class="bg-white">
     <div class="mx-auto max-w-6xl px-4 pt-10 pb-12 sm:pt-14">
-      <h2 class="text-[1.75rem] leading-tight sm:text-[2.25rem]">Whatever it is, we can sell it for more</h2>
+      <h1 class="text-[2rem] leading-tight sm:text-[2.75rem]">Whatever it is, we can sell it for more</h1>
       <h3 class="mt-8 text-xl sm:text-2xl">How it works</h3>
       <p class="mt-1 text-sm text-ink/70">Just 3 steps and about 2 minutes</p>
 
