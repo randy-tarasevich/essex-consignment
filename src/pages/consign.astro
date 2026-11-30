@@ -6,7 +6,7 @@
 //   2. "How it works": 3 steps + a "Get the checklist" panel (our wording of Sotheby's photo/detail checklist)
 //   3. Two cards: "What we accept" (Al's eBay Items Wanted list) and "How we sell"
 //   4. Stats band (same numbers as the homepage trust banner)
-//   5. "Success stories": real sales vs. auction estimates, from data/consign.js
+//   5. "Success stories" (light cards): real sales vs. auction estimates, from data/consign.js
 //   6. Consignment form ("Show us what you got!") + phone/email
 //   7. FAQ
 // A "Start your submission" bar stays pinned to the bottom of the screen (as on Sotheby's)
@@ -135,21 +135,25 @@ const icons = {
     </div>
   </section>
 
-  <!-- 5. Success stories -->
-  <section class="bg-ink text-white">
-    <div class="mx-auto max-w-6xl px-4 py-12">
-      <h2 class="text-[1.75rem] text-white!">Success stories</h2>
+  <!-- 5. Success stories (light, Nov 30: Randy didn't want the black band) -->
+  <section class="bg-white">
+    <div class="mx-auto max-w-6xl px-4 pt-14 pb-4">
+      <h2 class="text-[1.75rem]">Success stories</h2>
       <ul class="-mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
         {stories.map((r) => (
-          <li class="w-[70%] flex-none snap-start border border-white/15 p-5 sm:w-[40%] lg:w-auto">
-            <p class="text-sm text-white/60">{r.category}</p>
+          <li class="flex w-[70%] flex-none snap-start flex-col border border-[#ece8e6] bg-cream p-5 sm:w-[40%] lg:w-auto">
+            <p class="text-sm text-ink/60">{r.category}</p>
             <p class="mt-1 font-bold leading-snug">{r.item}</p>
-            <p class="mt-4 text-sm text-white/75">Auction estimate: {usd(r.estimate)}</p>
-            <p class="mt-0.5 font-bold">We sold it for: {usd(r.sold)}</p>
+            <dl class="mt-auto pt-5 text-sm">
+              <dt class="text-ink/60">Auction estimate</dt>
+              <dd class="lining-nums">{usd(r.estimate)}</dd>
+              <dt class="mt-2 text-ink/60">We sold it for</dt>
+              <dd class="gothic-bold text-xl lining-nums text-ink">{usd(r.sold)}</dd>
+            </dl>
           </li>
         ))}
       </ul>
-      <a href="/results/" class="mt-6 inline-block text-[0.9375rem] font-semibold text-white underline underline-offset-4 hover:text-white/80">See all sales results</a>
+      <a href="/results/" class="mt-5 inline-block text-[0.9375rem] font-semibold text-burgundy-700 hover:underline">See all sales results</a>
     </div>
   </section>
 
