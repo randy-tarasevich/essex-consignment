@@ -10,7 +10,7 @@ const { items } = await getFeaturedItems();
 const inUse = new Set(items.map((i) => i.category).filter(Boolean));
 const allLink = { label: 'All featured pieces', es: 'Todas las piezas destacadas', href: '/#featured' };
 const shopLinks = [allLink, ...shopCategories.filter((c) => inUse.has(c.slug)).map((c) => ({ label: c.label, es: c.es, href: `/?category=${c.slug}#featured` }))];
-const langBtn = 'lang-toggle notranslate rounded-btn border border-burgundy-700 font-bold uppercase tracking-[0.12em] text-burgundy-700 hover:bg-burgundy-50';
+const langBtn = 'lang-toggle notranslate rounded-btn border border-burgundy-700 font-semibold uppercase tracking-[0.06em] text-burgundy-700 hover:bg-burgundy-50';
 ---
 {/* Bilingual label: our own Spanish shows when Spanish is on (html.lang-es, set in BaseLayout). */}
 <header class="bg-white border-b border-burgundy-100">
@@ -21,19 +21,19 @@ const langBtn = 'lang-toggle notranslate rounded-btn border border-burgundy-700 
 
     <!-- Desktop nav -->
     <nav aria-label="Main" class="hidden nav:block">
-      <ul class="flex items-center gap-x-3.5 whitespace-nowrap text-[1.3rem] font-bold uppercase tracking-[0.04em]">
+      <ul class="flex items-center gap-x-5 whitespace-nowrap text-[1.3rem] font-semibold uppercase tracking-[0.03em] text-ink">
         {nav.map((item, i) => (
           <>
             <li>
               <a
                 href={item.href}
-                class:list={['hover:text-burgundy-600', current === item.href && 'text-burgundy-700 underline underline-offset-4']}
+                class:list={['hover:text-burgundy-700', current === item.href && 'text-burgundy-700 underline decoration-2 underline-offset-8']}
                 aria-current={current === item.href ? 'page' : undefined}
                translate="no"><span class="i18n-en">{item.label}</span><span class="i18n-es">{item.es}</span></a>
             </li>
             {i === 0 && (
               <li class="relative" id="shop-menu">
-                <button type="button" id="shop-toggle" aria-expanded="false" aria-controls="shop-panel" class="inline-flex items-center gap-1 font-bold uppercase tracking-[0.04em] hover:text-burgundy-600">
+                <button type="button" id="shop-toggle" aria-expanded="false" aria-controls="shop-panel" class="inline-flex items-center gap-1 font-semibold uppercase tracking-[0.03em] hover:text-burgundy-700">
                   <span translate="no"><span class="i18n-en">Shop</span><span class="i18n-es">Tienda</span></span>
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4" aria-hidden="true"><path d="M5.5 7.5 10 12l4.5-4.5z"/></svg>
                 </button>
@@ -47,7 +47,7 @@ const langBtn = 'lang-toggle notranslate rounded-btn border border-burgundy-700 
       </ul>
     </nav>
     <div class="hidden nav:flex shrink-0 items-center gap-3 whitespace-nowrap">
-    <button type="button" class={`${langBtn} px-3 py-2 text-sm tracking-[0.08em]`} translate="no" aria-label="Ver este sitio en español" data-lang-label-en="Español" data-lang-label-es="English">Español</button>
+    <button type="button" class={`${langBtn} px-3 py-2 text-sm`} translate="no" aria-label="Ver este sitio en español" data-lang-label-en="Español" data-lang-label-es="English">Español</button>
     <a href={site.phoneHref} class="inline-block rounded-btn bg-burgundy-700 px-4 py-2 text-sm font-semibold tracking-wider text-white hover:bg-burgundy-800">
       {site.phone}
     </a>
@@ -69,7 +69,7 @@ const langBtn = 'lang-toggle notranslate rounded-btn border border-burgundy-700 
 
   <!-- Mobile menu panel -->
   <nav id="mobile-menu" aria-label="Main" class="hidden border-t border-burgundy-100 nav:hidden">
-    <ul class="mx-auto max-w-6xl px-4 py-2 text-[1.3rem] font-bold uppercase tracking-[0.15em]">
+    <ul class="mx-auto max-w-6xl px-4 py-2 text-[1.3rem] font-semibold uppercase tracking-[0.04em]">
       {nav.map((item, i) => (
         <>
           <li class="border-b border-burgundy-50 last:border-0">

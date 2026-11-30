@@ -102,4 +102,4 @@ export const pctOver = (r) => Math.round(((r.sold - r.estimate) / r.estimate) * 
 
 // Average % our sales beat their auction estimates (shown on the homepage).
 const avgOver = Math.round(results.reduce((sum, r) => sum + pctOver(r), 0) / results.length);
-stats.push({ value: `${avgOver}% more`, label: 'than auction estimates, on average' });
+stats.push({ value: `${avgOver}% more`, label: 'above auction estimates, on average' });

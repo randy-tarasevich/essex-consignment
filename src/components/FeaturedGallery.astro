@@ -25,7 +25,7 @@ const filterGroups = [
   { key: 'category', label: 'Category', options: shopCategories.filter((c) => usedCategories.has(c.slug)) },
   { key: 'price', label: 'Price', options: priceTiers },
 ].filter((g) => g.options.length); // no Category dropdown until a category has pieces
-const option = 'gallery-filter flex w-full items-center justify-between gap-6 px-4 py-2.5 text-left text-xs font-bold uppercase tracking-[0.12em] text-burgundy-800 hover:bg-burgundy-50 focus-visible:bg-burgundy-50 focus-visible:outline-none aria-pressed:bg-burgundy-700 aria-pressed:text-white';
+const option = 'gallery-filter flex w-full items-center justify-between gap-6 px-4 py-2.5 text-left text-sm text-ink hover:bg-burgundy-50 focus-visible:bg-burgundy-50 focus-visible:outline-none aria-pressed:bg-burgundy-700 aria-pressed:text-white';
 ---
 <section id="featured" class="mx-auto max-w-6xl scroll-mt-4 px-4 pt-4 pb-12 sm:pt-5 sm:pb-16" aria-labelledby="featured-heading">
   <div class="flex flex-wrap items-end justify-between gap-4">
@@ -34,27 +34,29 @@ const option = 'gallery-filter flex w-full items-center justify-between gap-6 px
       <div class="flex flex-wrap items-center gap-4 sm:gap-6">
         <Heading id="featured-heading" class:list={['text-3xl', headingLevel === 'h1' ? 'font-bold leading-none sm:text-5xl' : 'font-bold']}>Featured Items</Heading>
         <!-- Client request (Miles, Nov 24): big "Sell With Us" button beside the heading -->
-        <a href="/consign/" class="inline-flex items-center gap-2 rounded-btn bg-burgundy-700 px-6 py-3 text-base font-bold uppercase tracking-[0.12em] text-white shadow-sm hover:bg-burgundy-800 transition-colors sm:px-8 sm:py-3 sm:text-lg">Sell With Us <span aria-hidden="true">→</span></a>
+        <a href="/consign/" class="inline-flex items-center gap-2 rounded-btn bg-burgundy-700 px-6 py-3 text-base font-bold uppercase tracking-[0.06em] text-white shadow-sm hover:bg-burgundy-800 transition-colors sm:px-8 sm:py-3 sm:text-lg">Sell With Us <span aria-hidden="true">→</span></a>
       </div>
+      {/* One line telling a first-time visitor what Essex does (design refresh, Nov 30). Wording to confirm with Al and Miles. */}
+      {headingLevel === 'h1' && <p class="mt-3 max-w-2xl text-base text-ink/80 sm:text-lg">Estate furniture, art and collectibles on consignment in Essex, CT. <span class="whitespace-nowrap">{site.tagline}</span></p>}
     </div>
     <div class="flex flex-col items-end gap-2">
-      {site.shopUrl && <a href={site.shopUrl} class="text-xs font-semibold uppercase tracking-[0.2em] text-burgundy-700 hover:underline">Shop all items →</a>}
+      {site.shopUrl && <a href={site.shopUrl} class="text-sm font-semibold text-burgundy-700 hover:underline">Shop all items →</a>}
       {note && <p class="text-xs text-burgundy-600">{note}</p>}
     </div>
   </div>
 
   <!-- Filters: Category and Price dropdowns -->
-  <div class="mt-2 flex flex-col gap-3 border-y border-burgundy-100 py-2.5 sm:flex-row sm:items-center">
+  <div class="mt-5 flex flex-col gap-3 border-y border-stone-200 py-2.5 sm:flex-row sm:items-center">
     {filterGroups.map((g) => (
       <div class="filter-dropdown relative w-full sm:w-auto" data-group={g.key}>
         <button
           type="button"
           id={`filter-${g.key}-toggle`}
-          class="filter-toggle inline-flex w-full items-center justify-between gap-3 rounded-btn border border-burgundy-100 bg-white px-4 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-burgundy-800 hover:border-burgundy-700 aria-expanded:border-burgundy-700 sm:w-auto"
+          class="filter-toggle inline-flex w-full items-center justify-between gap-3 rounded-btn border border-stone-300 bg-white px-4 py-2.5 text-sm text-ink hover:border-burgundy-700 aria-expanded:border-burgundy-700 sm:w-auto"
           aria-expanded="false"
           aria-controls={`filter-${g.key}-panel`}
         >
-          <span><span class="mr-1 tracking-[0.2em] text-ink/70">{g.label}:</span> <span class="filter-current">All</span></span>
+          <span><span class="mr-1 text-ink/60">{g.label}:</span> <span class="filter-current font-semibold">All</span></span>
           <svg class="filter-chevron h-3 w-3 shrink-0 transition-transform" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" /></svg>
         </button>
         <div
@@ -76,13 +78,13 @@ const option = 'gallery-filter flex w-full items-center justify-between gap-6 px
   <ul id="gallery-grid" class="mt-6 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-5">
     {cards.map((item, i) => (
       <li
-        class:list={['gallery-card group bg-white ring-1 ring-burgundy-100 overflow-hidden', i >= DEFAULT_VISIBLE && 'hidden']}
+        class:list={['gallery-card group bg-white ring-1 ring-stone-200 overflow-hidden', i >= DEFAULT_VISIBLE && 'hidden']}
         data-category={item.category ?? ''}
         data-price={item.priceTier ?? ''}
         data-default={i < DEFAULT_VISIBLE ? '1' : undefined}
       >
         <a href={item.url} class="block h-full" target={item.url.startsWith('http') ? '_blank' : undefined} rel={item.url.startsWith('http') ? 'noopener' : undefined}>
-          <div class="aspect-square bg-burgundy-50 overflow-hidden">
+          <div class="aspect-square bg-[#f4f1ec] overflow-hidden">
             {item.image && (
               <img
                 src={item.image.src}
@@ -97,8 +99,8 @@ const option = 'gallery-filter flex w-full items-center justify-between gap-6 px
           </div>
           <div class="p-4">
             <h3 class="gothic-bold text-lg leading-snug text-ink">{item.title}</h3>
-            <p class="mt-1 text-base lining-nums tabular-nums text-burgundy-700">{item.price}</p>
-            <span class="mt-3 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-burgundy-700 group-hover:underline">View item →</span>
+            <p class="mt-1 text-base lining-nums tabular-nums text-ink/80">{item.price}</p>
+            <span class="mt-3 inline-block text-sm font-semibold text-burgundy-700 group-hover:underline">View item <span aria-hidden="true">→</span></span>
           </div>
         </a>
       </li>
