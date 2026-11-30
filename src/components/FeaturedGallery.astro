@@ -19,10 +19,12 @@ const note =
   : '';
 
 // Filters are dropdowns (client request, Nov 25): one toggle per group, options open in a panel below.
+// Category options are limited to categories that have pieces (empty ones would show "No pieces match").
+const usedCategories = new Set(items.map((i) => i.category).filter(Boolean));
 const filterGroups = [
-  { key: 'category', label: 'Category', options: shopCategories },
+  { key: 'category', label: 'Category', options: shopCategories.filter((c) => usedCategories.has(c.slug)) },
   { key: 'price', label: 'Price', options: priceTiers },
-];
+].filter((g) => g.options.length); // no Category dropdown until a category has pieces
 const option = 'gallery-filter flex w-full items-center justify-between gap-6 px-4 py-2.5 text-left text-xs font-bold uppercase tracking-[0.12em] text-burgundy-800 hover:bg-burgundy-50 focus-visible:bg-burgundy-50 focus-visible:outline-none aria-pressed:bg-burgundy-700 aria-pressed:text-white';
 ---
 <section id="featured" class="mx-auto max-w-6xl scroll-mt-4 px-4 pt-4 pb-12 sm:pt-5 sm:pb-16" aria-labelledby="featured-heading">

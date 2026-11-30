@@ -134,7 +134,14 @@ export function toCard(p, domain) {
  * products. The gallery shows the first 10 by default and filters across the whole pool. Returns { items, source } and never throws,
  * so a Shopify outage can't break the build.
  */
-export async function getFeaturedItems({ handle = 'featured' } = {}) {
+// One fetch per build: the header's Shop menu and the homepage gallery share the result.
+const featuredCache = new Map();
+export function getFeaturedItems({ handle = 'featured' } = {}) {
+  if (!featuredCache.has(handle)) featuredCache.set(handle, loadFeaturedItems(handle));
+  return featuredCache.get(handle);
+}
+
+async function loadFeaturedItems(handle) {
   const src = source();
   if (!src) return { items: [], source: 'none' };
   try {
