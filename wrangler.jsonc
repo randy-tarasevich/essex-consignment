@@ -26,5 +26,18 @@
   "durable_objects": {
     "bindings": [{ "name": "REBUILD_DEBOUNCER", "class_name": "RebuildDebouncer" }]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RebuildDebouncer"] }]
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RebuildDebouncer"] }],
+  // Design-review copy (Nov 30, 2026): `npx wrangler deploy --env redesign` publishes the redesign branch
+  // as its own Worker, essex-consignment-redesign.<subdomain>.workers.dev, so main stays the approved site.
+  // Bindings and vars don't inherit into environments, so they're repeated here. Delete this block once
+  // the redesign is approved and merged, and delete the essex-consignment-redesign Worker.
+  "env": {
+    "redesign": {
+      "vars": { "SHOPIFY_STORE_DOMAIN": "essexconsignment.myshopify.com" },
+      "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "essex-consignment-photos" }],
+      "durable_objects": {
+        "bindings": [{ "name": "REBUILD_DEBOUNCER", "class_name": "RebuildDebouncer" }]
+      }
+    }
+  }
 }
