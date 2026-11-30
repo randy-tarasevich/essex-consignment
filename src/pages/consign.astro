@@ -1,52 +1,183 @@
 ---
-// Consign With Us: based on the old site's "Ebay Items Wanted" page (Miles, Nov 24, 2026).
-// Heading changed to "Other types of items that we accept" (Nov 25).
-// The old page showed the item list as an image; here it's real text styled to match,
-// so it stays sharp, is readable by search engines, and works with the Spanish toggle.
-// Layout (Nov 25, 2026): item list on the left, consignment form card ("Show us what you got!") on the right
-// from xl (1280px) up; below that the form stacks under the list and the "Submit Your Items" button jumps to it.
+// Consign With Us, redesign branch (Nov 30, 2026): layout modeled on Sotheby's "Sell" page,
+// which Miles pointed to (he likes the mobile version; Randy wanted the desktop layout too).
+// Sections, top to bottom:
+//   1. Dark title band
+//   2. "How it works": 3 steps + a "Get the checklist" panel (our wording of Sotheby's photo/detail checklist)
+//   3. Two cards: "What we accept" (Al's eBay Items Wanted list) and "How we sell"
+//   4. Stats band (same numbers as the homepage trust banner)
+//   5. "Success stories": real sales vs. auction estimates, from data/consign.js
+//   6. Consignment form ("Show us what you got!") + phone/email
+//   7. FAQ
+// A "Start your submission" bar stays pinned to the bottom of the screen (as on Sotheby's)
+// and hides itself once the form is on screen.
+// The previous version of this page is on main.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import InquiryForm from '../components/InquiryForm.astro';
-import { wanted } from '../data/consign.js';
+import { wanted, stats, results, usd } from '../data/consign.js';
 import { site } from '../data/site.js';
-const half = Math.ceil(wanted.length / 2);
-const columns = [wanted.slice(0, half), wanted.slice(half)];
+
+const steps = [
+  { title: 'Describe the item', text: 'Tell us what it is, where it came from and what shape it is in.', icon: 'pen' },
+  { title: 'Upload 3–5 photos', text: 'Front, back, close-ups of any marks or signatures. Phone photos are fine.', icon: 'camera' },
+  { title: 'Hear back from us', text: 'We look it over and reach out by phone or email to talk next steps.', icon: 'chat' },
+];
+
+// Our own wording, based on the Sotheby's seller checklist Miles shared.
+const photoTips = [
+  'Take 3–5 photos from different angles',
+  'Show the whole item, front and back',
+  'Get close-ups of condition, materials and any marks',
+  'Photograph any signature, hallmark or maker’s stamp',
+  'Use daylight and take framed pieces out of the glass if you can',
+  'Shoot against a plain background (a darker one for silver)',
+];
+const detailTips = [
+  'Where it came from and what was paid, if you know',
+  'Anything unusual about it',
+  'Certificates, appraisals or receipts (just mention them)',
+  'Condition notes, plus anything that comes with it: keys, boxes, dust bags',
+];
+
+const channels = [
+  'Our showroom in Essex, CT',
+  'Our online shop',
+  'Our 5-star eBay store, with buyers worldwide',
+];
+
+// Success stories: biggest wins first, one per category where possible.
+const stories = ['Norman Rockwell oil painting', '1984 Ferrari 308 GTS', 'Alexander Calder gouache, Form', 'Baker vintage dining table with 8 chairs', 'Spider-Man #4 (1963)']
+  .map((name) => results.find((r) => r.item === name))
+  .filter(Boolean);
+
+// FAQ answers stick to what we know; confirm wording with Al/Miles before launch.
+const faqs = [
+  { q: 'What happens after I submit my item?', a: 'Al looks over your description and photos, then gets back to you by phone or email to talk about what it is worth and the best way to sell it.' },
+  { q: 'Do I need photos?', a: 'They help a lot, but they’re optional. If you can’t take photos, describe the item as best you can, or just give us a call.' },
+  { q: 'What kinds of items do you take?', a: 'Almost anything of value: furniture, art, jewelry, watches, silver, coins, sports cards, comics, toys, records, militaria, even classic cars. If you’re not sure, ask.' },
+  { q: 'Can I just call instead?', a: `Of course. Call us at ${site.phone} or email ${site.email}.` },
+];
+
+const icons = {
+  pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  camera: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+  chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+};
 ---
-<BaseLayout title="Consign With Us" description="Essex Consignment wants your coins, comics, sports cards, sterling silver, jewelry, watches, designer bags, memorabilia, vintage toys, records, and more. eBay Top Rated Seller for 24 years.">
+<BaseLayout title="Consign With Us" description="Consign with Essex Consignment: describe your item, upload a few photos, and we'll get back to you. Coins, sports cards, silver, jewelry, watches, art, furniture, memorabilia and more.">
+  <!-- 1. Title band -->
+  <section class="bg-navy-900">
+    <div class="mx-auto max-w-6xl px-4 py-9 sm:py-12">
+      <h1 class="text-[2rem] leading-tight text-white! sm:text-[2.75rem]">Consign with Essex Consignment</h1>
+    </div>
+  </section>
+
+  <!-- 2. How it works -->
   <section class="bg-white">
-    <div class="mx-auto max-w-7xl px-4 pt-10 pb-20 sm:pt-12 xl:flex xl:items-start xl:gap-12">
-      <div class="xl:min-w-0 xl:flex-1">
-        <h1 class="text-[2rem] font-bold leading-tight tracking-tight sm:text-5xl sm:leading-tight">
-          Other types of items that we accept
-        </h1>
-        <!-- Only needed when the form is below the list (hidden once they sit side by side) -->
-        <a href="#consign-form"
-          class="mt-8 inline-flex items-center gap-2 rounded-btn bg-burgundy-700 px-8 py-4 text-base font-bold uppercase tracking-[0.06em] text-white shadow-sm hover:bg-burgundy-800 transition-colors sm:text-lg xl:hidden">
-          Submit Your Items <span aria-hidden="true">↓</span>
-        </a>
+    <div class="mx-auto max-w-6xl px-4 pt-10 pb-12 sm:pt-14">
+      <h2 class="text-[1.75rem] leading-tight sm:text-[2.25rem]">Whatever it is, we can sell it for more</h2>
+      <h3 class="mt-8 text-xl sm:text-2xl">How it works</h3>
+      <p class="mt-1 text-sm text-ink/70">Just 3 steps and about 2 minutes</p>
 
-        <div class="mt-10 grid gap-x-12 text-[1.0625rem] leading-[1.7] text-ink sm:grid-cols-[auto_auto] sm:justify-start xl:gap-x-14">
-          {columns.map((col) => (
-            <ul>
-              {col.map(([lead, rest, line2]) => (
-                <li><strong class="font-bold">{lead}</strong> {rest}{line2 && <><br />{line2}</>}</li>
-              ))}
-            </ul>
-          ))}
+      <ol class="mt-6 grid gap-4 sm:grid-cols-3 sm:gap-5">
+        {steps.map((s, i) => (
+          <li class="flex items-center gap-4 border border-[#ece8e6] bg-cream p-5 sm:flex-col sm:items-start sm:gap-0 sm:p-6">
+            <span class="flex size-14 flex-none items-center justify-center bg-white text-navy-800 sm:size-16" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" set:html={icons[s.icon]} />
+            </span>
+            <div class="sm:mt-5">
+              <p class="text-lg"><strong>{i + 1}.</strong> {s.title}</p>
+              <p class="mt-1 text-[0.9375rem] leading-snug text-ink/70">{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <details class="group mt-6 text-center">
+        <summary class="inline-block cursor-pointer list-none text-[1.0625rem] [&::-webkit-details-marker]:hidden">
+          Get the <span class="font-semibold text-burgundy-700 underline underline-offset-4">checklist</span> before you begin
+        </summary>
+        <div class="mt-5 grid gap-6 border border-[#ece8e6] bg-white p-6 text-left sm:grid-cols-2 sm:p-8">
+          <div>
+            <h4 class="font-bold">Photos</h4>
+            <ul class="mt-3 list-disc space-y-1.5 pl-5 text-[0.9375rem] leading-snug">{photoTips.map((t) => <li>{t}</li>)}</ul>
+          </div>
+          <div>
+            <h4 class="font-bold">Item details</h4>
+            <ul class="mt-3 list-disc space-y-1.5 pl-5 text-[0.9375rem] leading-snug">{detailTips.map((t) => <li>{t}</li>)}</ul>
+          </div>
         </div>
+      </details>
+    </div>
+  </section>
 
+  <!-- 3. What we accept / How we sell -->
+  <section class="bg-white pb-14">
+    <div class="mx-auto grid max-w-6xl gap-5 px-4 lg:grid-cols-[1.35fr_1fr] lg:items-start">
+      <div id="what-we-accept" class="border border-[#ece8e6] bg-white p-6 shadow-[0_1px_2px_rgba(31,26,27,0.06),0_8px_24px_rgba(31,26,27,0.06)] sm:p-7">
+        <h3 class="text-xl">What we accept</h3>
+        <ul class="mt-4 grid list-disc gap-x-8 gap-y-1 pl-5 text-[0.9375rem] leading-snug marker:text-ink/40 sm:grid-cols-2">
+          {wanted.map(([lead, rest, line2]) => <li>{lead} {rest}{line2 && ` ${line2}`}</li>)}
+        </ul>
+        <p class="mt-4 text-[0.9375rem] text-ink/70">Plus furniture, art, antiques and much more.</p>
+      </div>
+      <div class="border border-[#ece8e6] bg-white p-6 shadow-[0_1px_2px_rgba(31,26,27,0.06),0_8px_24px_rgba(31,26,27,0.06)] sm:p-7">
+        <h3 class="text-xl">Ways we sell</h3>
+        <ul class="mt-4 list-disc space-y-1 pl-5 text-[0.9375rem] leading-snug marker:text-ink/40">{channels.map((c) => <li>{c}</li>)}</ul>
+        <p class="mt-4 text-[0.9375rem] leading-snug text-ink/70">We’ll find the best way to get your item in front of the right buyers.</p>
+        <a href="/results/" class="mt-5 inline-block text-[0.9375rem] font-semibold text-burgundy-700 hover:underline">See our sales results</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Stats band -->
+  <section class="bg-paper">
+    <div class="mx-auto max-w-6xl px-4 py-12 text-center">
+      <h2 class="text-[1.5rem] leading-tight sm:text-[2rem]">Sell with a local leader, trusted for {stats[0].value}</h2>
+      <ul class="mt-7 grid gap-6 sm:grid-cols-3">
+        {stats.map((s) => (
+          <li><span class="gothic-bold block text-3xl lining-nums">{s.value}</span><span class="mt-1 block text-[0.9375rem] text-ink/70">{s.label}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. Success stories -->
+  <section class="bg-ink text-white">
+    <div class="mx-auto max-w-6xl px-4 py-12">
+      <h2 class="text-[1.75rem] text-white!">Success stories</h2>
+      <ul class="-mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
+        {stories.map((r) => (
+          <li class="w-[70%] flex-none snap-start border border-white/15 p-5 sm:w-[40%] lg:w-auto">
+            <p class="text-sm text-white/60">{r.category}</p>
+            <p class="mt-1 font-bold leading-snug">{r.item}</p>
+            <p class="mt-4 text-sm text-white/75">Auction estimate: {usd(r.estimate)}</p>
+            <p class="mt-0.5 font-bold">We sold it for: {usd(r.sold)}</p>
+          </li>
+        ))}
+      </ul>
+      <a href="/results/" class="mt-6 inline-block text-[0.9375rem] font-semibold text-white underline underline-offset-4 hover:text-white/80">See all sales results</a>
+    </div>
+  </section>
+
+  <!-- 6. Form -->
+  <section class="bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-14 lg:grid lg:grid-cols-[1fr_520px] lg:items-start lg:gap-12">
+      <div>
+        <h2 class="text-[1.75rem] leading-tight sm:text-[2.25rem]">Ready? Tell us about your item.</h2>
+        <p class="mt-3 max-w-md text-[1.0625rem] leading-relaxed text-ink/80">Fill out the form and we’ll be in touch. Rather talk? Give us a call.</p>
         <a href={site.phoneHref}
-          class="mt-14 inline-block rounded-btn bg-burgundy-800 px-6 py-3 text-base font-semibold text-white hover:bg-burgundy-900 transition-colors sm:px-12 sm:text-xl">
-          {site.name} <span class="whitespace-nowrap">{site.phone}</span>
+          class="mt-6 inline-block rounded-btn bg-burgundy-800 px-6 py-3 text-base font-semibold text-white hover:bg-burgundy-900 transition-colors sm:text-lg">
+          Call <span class="whitespace-nowrap">{site.phone}</span>
         </a>
         <p class="mt-3">
-          <a href={`mailto:${site.email}`} class="text-lg font-semibold text-burgundy-700 hover:underline sm:text-xl">{site.email}</a>
+          <a href={`mailto:${site.email}`} class="text-lg font-semibold text-burgundy-700 hover:underline">{site.email}</a>
         </p>
       </div>
 
       <!-- Consign With Us form: saves to Shopify tagged "consignor", photos go to R2 -->
-      <section id="consign-form" class="mx-auto mt-16 max-w-xl scroll-mt-4 overflow-hidden border border-[#ece8e6] bg-white shadow-[0_1px_2px_rgba(31,26,27,0.06),0_12px_32px_rgba(31,26,27,0.08)] xl:mx-0 xl:mt-0 xl:w-[520px] xl:max-w-none xl:flex-none" aria-labelledby="consign-form-heading">
-        <div class="border-b border-[#ece8e6] border-t-4 border-t-burgundy-700 bg-cream px-6 py-6 sm:px-7">
+      <section id="consign-form" class="mt-10 scroll-mt-4 overflow-hidden border border-[#ece8e6] bg-white shadow-[0_1px_2px_rgba(31,26,27,0.06),0_12px_32px_rgba(31,26,27,0.08)] lg:mt-0" aria-labelledby="consign-form-heading">
+        <div class="border-b border-[#ece8e6] border-t-4 border-t-navy-800 bg-cream px-6 py-6 sm:px-7">
           <h2 id="consign-form-heading" class="text-[1.375rem] font-bold text-ink">Show us what you got!</h2>
           <p class="mt-1 text-[0.9375rem] text-ink/70">Takes about 2 minutes</p>
         </div>
@@ -60,4 +191,33 @@ const columns = [wanted.slice(0, half), wanted.slice(half)];
       </section>
     </div>
   </section>
+
+  <!-- 7. FAQ -->
+  <section class="bg-white pb-28">
+    <div class="mx-auto max-w-3xl px-4">
+      {faqs.map((f) => (
+        <details class="group border-b border-[#e3dfdd]">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[1.0625rem] font-semibold text-navy-800 [&::-webkit-details-marker]:hidden">
+            {f.q}
+            <svg class="flex-none transition-transform group-open:rotate-180" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p class="pb-5 text-[0.9375rem] leading-relaxed text-ink/80">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- Pinned "Start your submission" bar (Sotheby's style); hides when the form is on screen -->
+  <div id="start-bar" class="fixed inset-x-0 bottom-0 z-40 border-t border-[#ece8e6] bg-white/95 px-5 py-3 text-center shadow-[0_-4px_16px_rgba(31,26,27,0.06)] backdrop-blur transition-transform duration-200">
+    <a href="#consign-form" class="inline-block w-full max-w-xs rounded-btn bg-burgundy-700 px-8 py-3.5 text-base font-semibold text-white hover:bg-burgundy-800 transition-colors">Start your submission</a>
+  </div>
+  <script>
+    const bar = document.getElementById('start-bar');
+    const form = document.getElementById('consign-form');
+    if (bar && form && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => {
+        bar.style.transform = e.isIntersecting ? 'translateY(110%)' : '';
+      }, { rootMargin: '0px 0px -20% 0px' }).observe(form);
+    }
+  </script>
 </BaseLayout>
