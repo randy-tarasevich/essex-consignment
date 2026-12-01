@@ -2,8 +2,8 @@
 export const site = {
   name: 'Essex Consignment',
   tagline: 'Whatever it is, we can sell it for more!',
-  // Shown in the homepage stats bar (moved from Sales Results, Dec 1, 2026). Confirm with Al before launch.
-  monthlyViews: '16,000',
+  // Shown in the homepage stats bar. 60,000 from Miles (Nov 30, 2026): views across all their platforms, worded as plain "site views" on purpose.
+  monthlyViews: '60,000',
   description:
     'Essex Consignment buys and sells estate furniture, antiques, art, jewelry, and collectibles in Essex, CT, for 27 years, with a 5-star eBay store.',
   url: 'https://essexconsignment.com',

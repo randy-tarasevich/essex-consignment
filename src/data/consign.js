@@ -1,10 +1,10 @@
 // Content pulled from Al's print ads (Worldwide Consignment, "Sell your stuff",
 // "I Want Your Ash Tray", eBay Items Wanted). Confirm figures with Al before launch.
 
-// Headline numbers. 27 years confirmed by Miles (Nov 14, 2026); the 38,000 count may be out of date.
+// Headline numbers. 27 years confirmed by Miles (Nov 14, 2026); 45,000 transactions from Miles (Nov 30, 2026).
 export const stats = [
   { value: '27 years', label: 'in business' },
-  { value: '38,000', label: 'transactions worldwide' },
+  { value: '45,000', label: 'transactions worldwide' },
   // Third stat is calculated from `results` below, so it stays accurate as sales change.
 ];
 
