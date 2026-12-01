@@ -57,7 +57,6 @@ export const site = {
 // `es` = our own Spanish nav labels. Google Translate's are too long for the header and
 // get some wrong ("Home" -> "Hogar" = house), so the nav is excluded from translation.
 export const nav = [
-  { label: 'Home', es: 'Inicio', href: '/' },
   { label: 'Consign With Us', es: 'Consignar', href: '/consign/' },
   { label: 'Sales Results', es: 'Resultados', href: '/results/' },
   { label: 'Contact', es: 'Contacto', href: '/contact/' },
