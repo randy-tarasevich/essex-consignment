@@ -51,7 +51,7 @@ const optional = card ? 'font-normal text-stone-500' : 'font-normal text-burgund
   </div>
   <label class={label}>{isConsignor ? 'What would you like to consign?' : 'Message'}
     <textarea name="message" rows={card ? 4 : 5} required maxlength="4000" class={area}
-      placeholder={card && isConsignor ? "e.g. Sterling flatware set, a pair of mid-century lamps, my dad's coin collection…" : undefined}></textarea>
+      placeholder={card && isConsignor ? "Describe the item, where it came from and what shape it is in" : undefined}></textarea>
   </label>
   {photos && (card ? (
     <label class={label}>Photos <span class={optional}>(optional, up to 5)</span>
