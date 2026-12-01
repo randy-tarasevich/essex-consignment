@@ -5,17 +5,25 @@
 // so it stays sharp, is readable by search engines, and works with the Spanish toggle.
 // Layout (Nov 25, 2026): item list on the left, consignment form card ("Show us what you got!") on the right
 // from xl (1280px) up; below that the form stacks under the list and the "Submit Your Items" button jumps to it.
+// FAQ (Al & Miles, Dec 1, 2026): bottom left, under the phone and email, beside the form on desktop;
+// after the form on smaller screens. Answers stick to what we know; confirm wording with Al/Miles.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import InquiryForm from '../components/InquiryForm.astro';
 import { wanted } from '../data/consign.js';
 import { site } from '../data/site.js';
 const half = Math.ceil(wanted.length / 2);
 const columns = [wanted.slice(0, half), wanted.slice(half)];
+const faqs = [
+  { q: 'What happens after I submit my item?', a: 'Al looks over your description and photos, then gets back to you by phone or email to talk about what it is worth and the best way to sell it.' },
+  { q: 'Do I need photos?', a: 'They help a lot, but they’re optional. If you can’t take photos, describe the item as best you can, or just give us a call.' },
+  { q: 'What kinds of items do you take?', a: 'Almost anything of value: furniture, art, jewelry, watches, silver, coins, sports cards, comics, toys, records, militaria, even classic cars. If you’re not sure, ask.' },
+  { q: 'Can I just call instead?', a: `Of course. Call us at ${site.phone} or email ${site.email}.` },
+];
 ---
 <BaseLayout title="Consign With Us" description="Essex Consignment wants your coins, comics, sports cards, sterling silver, jewelry, watches, designer bags, memorabilia, vintage toys, records, and more. eBay Top Rated Seller for 24 years.">
   <section class="bg-white">
-    <div class="mx-auto max-w-7xl px-4 pt-10 pb-20 sm:pt-12 xl:flex xl:items-start xl:gap-12">
-      <div class="text-center xl:min-w-0 xl:flex-1">
+    <div class="mx-auto max-w-7xl px-4 pt-10 pb-20 sm:pt-12 xl:grid xl:grid-cols-[minmax(0,1fr)_520px] xl:items-start xl:gap-x-12">
+      <div class="text-center xl:col-start-1 xl:row-start-1">
         <h1 class="text-[2rem] font-extrabold leading-tight tracking-tight text-burgundy-800 sm:text-5xl sm:leading-tight">
           Other types of items that we accept
         </h1>
@@ -45,7 +53,7 @@ const columns = [wanted.slice(0, half), wanted.slice(half)];
       </div>
 
       <!-- Consign With Us form: saves to Shopify tagged "consignor", photos go to R2 -->
-      <section id="consign-form" class="mx-auto mt-16 max-w-xl scroll-mt-4 overflow-hidden border border-[#ece8e6] bg-white shadow-[0_1px_2px_rgba(31,26,27,0.06),0_12px_32px_rgba(31,26,27,0.08)] xl:mx-0 xl:mt-0 xl:w-[520px] xl:max-w-none xl:flex-none" aria-labelledby="consign-form-heading">
+      <section id="consign-form" class="mx-auto mt-16 max-w-xl scroll-mt-4 overflow-hidden border border-[#ece8e6] bg-white shadow-[0_1px_2px_rgba(31,26,27,0.06),0_12px_32px_rgba(31,26,27,0.08)] xl:col-start-2 xl:row-start-1 xl:row-span-2 xl:mx-0 xl:mt-0 xl:w-[520px] xl:max-w-none" aria-labelledby="consign-form-heading">
         <div class="bg-burgundy-800 px-6 py-6 sm:px-7">
           <h2 id="consign-form-heading" class="text-[1.375rem] font-extrabold text-white">Show us what you got!</h2>
           <p class="mt-1 text-[0.9375rem] text-[#ecd6da]">Takes about 2 minutes</p>
@@ -58,6 +66,22 @@ const columns = [wanted.slice(0, half), wanted.slice(half)];
           <InquiryForm type="consignor" card />
         </div>
       </section>
+
+      <!-- FAQ: bottom left on desktop, under the form on smaller screens -->
+      <div class="mx-auto mt-14 max-w-xl text-left xl:col-start-1 xl:row-start-2 xl:mt-12 xl:w-full">
+        <h2 class="text-center text-2xl font-bold sm:text-[1.75rem]">Questions</h2>
+        <div class="mt-4">
+          {faqs.map((f) => (
+            <details class="group border-b border-[#e3dfdd]">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[1.0625rem] font-semibold text-ink hover:text-burgundy-700 [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <svg class="flex-none text-burgundy-700 transition-transform group-open:rotate-180" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <p class="pb-5 text-[0.9375rem] leading-relaxed text-ink/80">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>

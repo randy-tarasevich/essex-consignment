@@ -1,8 +1,9 @@
 ---
 // Structured to match the original site's Sales Results page (Miles, Nov 18, 2026):
-// headline → "Actual items sold" chart → site views → phone → email | address → tagline.
+// headline → "Actual items sold" chart → success stories (Dec 1, 2026) → site views → phone → email | address → tagline.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ResultsTable from '../components/ResultsTable.astro';
+import SuccessStories from '../components/SuccessStories.astro';
 import { results } from '../data/consign.js';
 import { site } from '../data/site.js';
 const a = site.address;
@@ -15,6 +16,11 @@ const a = site.address;
   <section class="mx-auto max-w-5xl px-4" aria-label="Actual items sold">
     <ResultsTable items={results} />
   </section>
+
+  <!-- Success stories with photos, under the chart (Dec 1, 2026) -->
+  <div class="mx-auto max-w-5xl px-4 pt-14">
+    <SuccessStories />
+  </div>
 
   <section class="mx-auto max-w-5xl px-4 pt-10 pb-16 text-center">
     <h2 class="text-xl font-bold sm:text-2xl">{site.monthlyViews} site views per month</h2>

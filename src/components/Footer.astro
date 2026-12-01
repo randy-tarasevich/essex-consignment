@@ -18,6 +18,8 @@ const year = new Date().getFullYear();
       <p>Hours: {site.hours}</p>
     </address>
     <ul class="text-sm space-y-1">
+      {/* Shop = the homepage (no separate Home link, Dec 1, 2026) */}
+      <li><a href="/" class="hover:text-white">Shop</a></li>
       {nav.map((item) => <li><a href={item.href} class="hover:text-white">{item.label}</a></li>)}
     </ul>
   </div>
