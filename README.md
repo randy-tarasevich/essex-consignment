@@ -50,7 +50,6 @@ Public keys live in `src/components/InquiryForm.astro` (Turnstile site key, Web3
 | --- | --- |
 | Home (with Shopify featured items gallery) | `src/pages/index.astro` |
 | About | `src/pages/about.astro` |
-| Announcements (updated by SWS on request) | `src/pages/announcements.astro` |
 | Consign With Us (consignor inquiry form) | `src/pages/consign.astro` |
 | Contact | `src/pages/contact.astro` |
 | Thank you (after a form is sent without JavaScript) | `src/pages/thank-you.astro` |
