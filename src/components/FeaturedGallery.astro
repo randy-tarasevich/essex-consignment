@@ -186,9 +186,14 @@ const option = 'gallery-filter flex w-full items-center justify-between gap-6 px
       e.preventDefault();
       options[(i + (e.key === 'ArrowDown' ? 1 : options.length - 1)) % options.length].focus();
     });
-    // Close when focus leaves the dropdown (Tab away)
+    // Close when focus moves to another element outside the dropdown (Tab away).
+    // relatedTarget is null when a tap/click blurs the option without focusing anything
+    // (iOS Safari never focuses tapped buttons): closing then hid the panel before the
+    // option's click fired, so filters did nothing on iPhone. Outside taps are handled
+    // by the document click listener below.
     dd.addEventListener('focusout', (e) => {
-      if (!dd.contains(e.relatedTarget as Node | null)) setOpen(dd, false);
+      const next = e.relatedTarget as Node | null;
+      if (next && !dd.contains(next)) setOpen(dd, false);
     });
   }
   document.addEventListener('click', (e) => {
