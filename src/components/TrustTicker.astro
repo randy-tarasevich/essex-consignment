@@ -1,14 +1,14 @@
 ---
 // Trust banner above the homepage Featured Items (Miles, Nov 24, 2026): the three stats plus
-// the eBay and Google badges. Static since Nov 25 (client request): all five items visible at once,
+// the eBay badge and monthly site views (Google reviews badge removed Dec 1, 2026). Static since Nov 25 (client request): all five items visible at once,
 // one row on desktop, wrapping to centered rows on smaller screens.
 import { site } from '../data/site.js';
 import { stats } from '../data/consign.js';
-const { rating, reviewCount, reviewsUrl } = site.google;
 const items = [
   ...stats.map((s) => ({ value: s.value, label: s.label })),
   { stars: true, value: '5-Star eBay Seller', label: 'Visit our eBay store', href: site.ebayUrl },
-  { stars: true, value: `${rating} on Google`, label: `${reviewCount} five-star reviews`, href: reviewsUrl },
+  // Dec 1, 2026 (Randy): site views replace the Google reviews badge; the number moved here from Sales Results.
+  { value: site.monthlyViews, label: 'site views per month' },
 ];
 ---
 <section class="border-b border-burgundy-100 bg-white" aria-label="Essex Consignment by the numbers">
