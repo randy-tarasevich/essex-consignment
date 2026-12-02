@@ -1,7 +1,9 @@
 ---
-// Success stories: the Rockwell, Ferrari and Calder (Randy and Miles, Nov 30, 2026),
+// Success stories: the Rockwell, Ferrari and Ethan Allen table (Randy and Miles, Nov 30, 2026;
+// Ethan Allen table replaced the Calder Dec 1, 2026),
 // shown under the chart on Sales Results (Al & Miles, Dec 1, 2026).
-// Photos: drop rockwell, ferrari and calder (.jpg, .jpeg, .png or .webp) into src/assets/success-stories/.
+// Photos: drop rockwell, ferrari and ethan-allen (.jpg, .jpeg, .png or .webp) into src/assets/success-stories/.
+// Note: all three photos are stand-ins, not the actual items sold (Dec 1, 2026); swap in real photos if the client gets them.
 // Astro resizes and compresses them at build time. Until a photo is there, the card shows a plain placeholder.
 import { Image } from 'astro:assets';
 import { results, usd } from '../data/consign.js';
@@ -11,7 +13,7 @@ const photoFor = (slug) => Object.entries(storyPhotos).find(([path]) => path.spl
 const stories = [
   { item: 'Norman Rockwell oil painting', photo: 'rockwell' },
   { item: '1984 Ferrari 308 GTS', photo: 'ferrari' },
-  { item: 'Alexander Calder gouache, Form', photo: 'calder' },
+  { item: 'Ethan Allen country pine table with 8 chairs', photo: 'ethan-allen' },
 ]
   .map(({ item, photo }) => {
     const r = results.find((x) => x.item === item);
