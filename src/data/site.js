@@ -1,4 +1,4 @@
-// Single source of truth for business details. Confirm hours with Al.
+// Single source of truth for business details.
 export const site = {
   name: 'Essex Consignment',
   tagline: 'Whatever it is, we can sell it for more!',
@@ -17,10 +17,10 @@ export const site = {
     postalCode: '06426',
     country: 'US',
   },
-  hours: 'By appointment', // TODO: confirm regular hours (directories list Fri–Sat 11am–4pm)
-  // Structured hours for Google (schema.org). Fill once Al confirms, e.g.
-  // { days: ['Friday', 'Saturday'], opens: '11:00', closes: '16:00' }
-  openingHours: [],
+  // Store hours confirmed Dec 2, 2026: Sat–Sun 11am–5pm, weekdays by appointment only.
+  hours: 'Sat–Sun 11am–5pm · Mon–Fri by appointment',
+  // Structured hours for Google (schema.org). Appointment-only weekdays can't be expressed here, so only the open days are listed.
+  openingHours: [{ days: ['Saturday', 'Sunday'], opens: '11:00', closes: '17:00' }],
   // Official profiles for Google (schema.org sameAs): Facebook, Instagram, eBay store, Google Business Profile
   sameAs: [
     'https://www.facebook.com/essexconsignments/',

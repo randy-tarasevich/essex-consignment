@@ -98,7 +98,8 @@ const option = 'gallery-filter flex w-full items-center justify-between gap-6 px
             )}
           </div>
           <div class="p-4">
-            <h3 class="gothic-bold text-lg leading-snug text-ink">{item.title}</h3>
+            {/* Product names stay in English in Spanish mode (Miles, Dec 2, 2026): Google Translate mangled them, e.g. "Turkey" → "Turquía". */}
+            <h3 class="notranslate gothic-bold text-lg leading-snug text-ink" translate="no">{item.title}</h3>
             <p class="mt-1 text-base lining-nums tabular-nums text-ink/80">{item.price}</p>
             <span class="mt-3 inline-block text-sm font-semibold text-burgundy-700 group-hover:underline">View item <span aria-hidden="true">→</span></span>
           </div>
