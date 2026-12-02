@@ -51,7 +51,7 @@ export const site = {
   // Stand-in from the JPG Miles texted (Nov 6). Replace src/assets/logo.png + public/logo.png with the designer's file.
   logo: '/logo.png',
   ogImage: '/og-image.png',
-  shopUrl: '', // TODO: Shopify storefront URL
+  shopUrl: 'https://essexconsignment.myshopify.com/collections/all', // Shopify storefront, all items (store uses only its myshopify domain, Dec 2, 2026)
 };
 
 // `es` = our own Spanish nav labels. Google Translate's are too long for the header and
