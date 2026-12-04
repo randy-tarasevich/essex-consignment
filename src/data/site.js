@@ -51,6 +51,7 @@ export const site = {
   // Stand-in from the JPG Miles texted (Nov 6). Replace src/assets/logo.png + public/logo.png with the designer's file.
   logo: '/logo.png',
   ogImage: '/og-image.png',
+  ga4Id: 'G-7H76BYXT03', // GA4 property "essexconsignment.com" under randy@essexconsignment.com (Dec 4, 2026)
   shopUrl: 'https://essexconsignment.myshopify.com/collections/all', // Shopify storefront, all items (store uses only its myshopify domain, Dec 2, 2026)
 };
 

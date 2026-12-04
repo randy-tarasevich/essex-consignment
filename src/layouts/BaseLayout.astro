@@ -63,7 +63,25 @@ const localBusiness = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
-    <!-- TODO: GA4 tag (with Shopify cross-domain tracking) goes here -->
+    {site.ga4Id && (
+      <Fragment>
+        <!-- GA4: loads only on the live domain so staging/preview visits stay out of the data. Linker carries the session to the Shopify checkout. -->
+        <script is:inline define:vars={{ gaId: site.ga4Id }}>
+          if (/(^|\.)essexconsignment\.com$/.test(location.hostname)) {
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+            document.head.appendChild(s);
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { dataLayer.push(arguments); };
+            gtag('js', new Date());
+            gtag('config', gaId, {
+              linker: { domains: ['essexconsignment.com', 'essexconsignment.myshopify.com'] },
+            });
+          }
+        </script>
+      </Fragment>
+    )}
   </head>
   <body class="min-h-screen flex flex-col">
     <Header />
